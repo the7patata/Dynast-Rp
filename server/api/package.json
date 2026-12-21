@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/security.js"
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/security.js",
+    "test": "node --test"
   },
   "dependencies": {
     "argon2": "^0.41.1"
