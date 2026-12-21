@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   createSessionToken, hashSessionToken, safeSecretEqual,
+  hashPassword, verifyPassword,
   validEmail, validPassword, validCharacterName
 } from "../src/security.js";
 
@@ -28,4 +29,12 @@ test("email, password and character name validators enforce boundaries", () => {
   assert.equal(validCharacterName("João Silva"), true);
   assert.equal(validCharacterName("x"), false);
   assert.equal(validCharacterName("nome<script>"), false);
+});
+
+test("passwords are hashed with a verifiable one-way hash", async () => {
+  const hash = await hashPassword("uma-senha-forte-123");
+  assert.notEqual(hash, "uma-senha-forte-123");
+  assert.match(hash, /^\$argon2id\$/);
+  assert.equal(await verifyPassword(hash, "uma-senha-forte-123"), true);
+  assert.equal(await verifyPassword(hash, "senha-errada"), false);
 });
