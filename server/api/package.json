@@ -9,10 +9,13 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js && node --check src/app.js && node --check src/security.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/db.js && node --check src/security.js && node --check test/security.test.js",
     "test": "node --test"
   },
   "dependencies": {
-    "argon2": "^0.41.1"
+    "argon2": "^0.41.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "pg": "^8.16.3"
   }
 }
