@@ -1,5 +1,6 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
+import helmet from "helmet";
 import { pool } from "./db.js";
 import {
   createSessionToken, hashPassword, hashSessionToken,
@@ -9,6 +10,7 @@ import {
 
 const app = express();
 app.disable("x-powered-by");
+app.use(helmet());
 app.use(express.json({ limit: "16kb", strict: true }));
 
 const authLimiter = rateLimit({
