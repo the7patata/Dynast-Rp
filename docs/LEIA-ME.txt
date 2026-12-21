@@ -1,0 +1,35 @@
+DYNAST RP - NÚCLEO DE AUTENTICAÇÃO open.mp
+
+Arquivos:
+- dynast_core.pwn: gamemode Pawn com fluxo de login HTTPS.
+- dynast_server_key.example.txt: exemplo de formato para a chave (não contém segredo real).
+- INTEGRACAO_HTTPS.md: arquitetura, instalação e pendências.
+
+IMPLEMENTADO NO CÓDIGO-FONTE:
+- Login por e-mail e senha no diálogo do servidor.
+- JSON de login com escape de caracteres.
+- POST HTTPS assíncrono para https://dynast7rp.floot.app/_api/server/login.
+- Cabeçalho Authorization: Bearer usando chave lida de arquivo privado do host.
+- Tratamento de HTTP 401, 429, demais erros HTTP e falhas de transporte.
+- Cancelamento do callback quando o jogador desconecta.
+- Leitura de characterName, gender e modelKey da resposta JSON.
+- Bloqueio de spawn até validação HTTP e dos dados do personagem.
+- A senha não é registrada em logs nem guardada em variável global.
+
+CONFIGURAÇÃO NO HOST:
+1. Instalar o open.mp.
+2. Instalar o plugin https_samp compatível com o sistema operacional/arquitetura do host e copiar https_samp.inc para a pasta de includes do compilador.
+3. Criar scriptfiles/dynast_server_key.txt no servidor com o valor da variável DYNAST_SERVER_API_KEY, em uma única linha. Restringir leitura desse arquivo ao usuário do processo do servidor.
+4. Compilar dynast_core.pwn para .amx e configurar o gamemode no config.json.
+5. Iniciar o servidor e conferir os logs sem imprimir a chave ou senha.
+
+LIMITAÇÕES AINDA REAIS:
+- Este arquivo não foi compilado: não há toolchain Pawn/open.mp instalada neste ambiente.
+- O plugin https_samp ainda precisa ser instalado no host real e testado.
+- A rota publicada e o formato JSON do endpoint precisam ser confirmados contra a versão atualmente publicada do Floot.
+- Os IDs 26 e 12 são skins provisórias SA-MP; não representam os personagens 3D finais. O mapeamento dos modelos customizados ReSA ainda precisa ser feito.
+- Não existe ainda um servidor open.mp hospedado nem conexão ReSA real.
+- O arquivo de chave de exemplo não deve ser preenchido e enviado em repositório público.
+
+SEGURANÇA:
+A chave nunca deve ir para o APK, cliente, site público, arquivo .pwn ou repositório. O arquivo dynast_server_key.txt deve existir apenas no host privado. Não compartilhar logs que contenham credenciais.
