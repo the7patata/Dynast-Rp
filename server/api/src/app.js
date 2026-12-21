@@ -135,9 +135,11 @@ app.post("/v1/auth/login", authLimiter, async (req, res, next) => {
       [email.trim()]
     );
     const row = result.rows[0];
+    // Run an Argon2id operation even when the account does not exist, reducing
+    // the timing difference between unknown-email and wrong-password responses.
     const verified = row
       ? await verifyPassword(row.password_hash, password)
-      : await verifyPassword(process.env.DUMMY_ARGON2_HASH || "$argon2id$v=19$m=19456,t=2,p=1$ZHVtbXlkdW1teWR1bW15$ZHVtbXlkdW1teWR1bW15", password);
+      : (await hashPassword(password), false);
     if (!row || !verified || row.status !== "active") {
       return publicError(res, 401, "INVALID_CREDENTIALS", "Não foi possível entrar com esses dados.");
     }
